@@ -1,0 +1,390 @@
+/* FLOATING ACTION BUTTONS */
+
+.floating-actions {
+    position: fixed;
+    right: 18px;
+    bottom: 115px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.float-btn {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(0,0,0,.22);
+    transition: .25s ease;
+}
+
+.whatsapp-float {
+    background: #25D366;
+    color: white;
+}
+
+.call-float {
+    background: #142D4E;
+    color: white;
+}
+
+.back-to-top {
+    background: #C49A52;
+    color: #142D4E;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.float-btn:hover {
+    transform: translateY(-4px);
+    color: white;
+}
+/* FLOATING BOTTOM NAVIGATION */
+
+.mobile-bottom-dock {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 430px);
+    min-height: 66px;
+    padding: 9px 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+
+    background: #142D4E;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 40px;
+
+    box-shadow: 0 8px 28px rgba(0,0,0,.28);
+    z-index: 9998;
+}
+
+.mobile-bottom-dock a {
+    width: 47px;
+    height: 47px;
+    flex: 0 1 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FAFAF7;
+    font-size: 21px;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: .25s ease;
+}
+
+.mobile-bottom-dock a:hover,
+.mobile-bottom-dock a:focus-visible {
+    background: #C49A52;
+    color: #142D4E;
+    outline: none;
+}
+
+/* Mobile positioning */
+@media (max-width: 767px) {
+    .floating-actions {
+        right: 15px;
+        bottom: 105px;
+        gap: 10px;
+    }
+
+    .float-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    .mobile-bottom-dock {
+        bottom: 12px;
+        min-height: 62px;
+        padding: 7px 10px;
+    }
+
+    body {
+        padding-bottom: 90px;
+    }
+}
+
+/* Desktop: keep the dock mobile-only */
+@media (min-width: 768px) {
+    .mobile-bottom-dock {
+        display: none;
+    }
+
+    .floating-actions {
+        bottom: 30px;
+    }
+}
+.floating-actions {
+    position: fixed;
+    right: 18px;
+    bottom: 155px; /* moved higher */
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 767px) {
+    .floating-actions {
+        right: 15px;
+        bottom: 155px;
+        gap: 12px;
+    }
+}
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Automatically update footer year
+    const yearElement = document.getElementById("currentYear");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Hero background slider
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+
+    if (!slides.length) return;
+
+    let currentSlide = 0;
+    let sliderInterval;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        const next = (currentSlide + 1) % slides.length;
+        showSlide(next);
+    }
+
+    function startSlider() {
+        if (reducedMotion || slides.length < 2) return;
+
+        clearInterval(sliderInterval);
+        sliderInterval = setInterval(nextSlide, 5000);
+    }
+
+    dots.forEach((dot) => {
+        dot.addEventListener("click", function () {
+            const index = Number(this.dataset.slide);
+
+            if (Number.isInteger(index) && slides[index]) {
+                showSlide(index);
+                startSlider();
+            }
+        });
+    });
+
+    showSlide(0);
+    startSlider();
+
+    // Close mobile navigation after selecting a link
+    const navigation = document.getElementById("mainNavigation");
+
+    if (navigation && window.bootstrap) {
+        navigation.querySelectorAll(".nav-link").forEach((link) => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth < 992 &&
+                    navigation.classList.contains("show")) {
+
+                    bootstrap.Collapse
+                        .getOrCreateInstance(navigation)
+                        .hide();
+                }
+            });
+        });
+    }
+
+});
+
+// SERVICES SCROLL REVEAL
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+    } else {
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+    }
+
+});
+
+// MAKE THE COMPLETE SERVICE CARD CLICKABLE
+
+document.querySelectorAll(".service-card[data-service-url]").forEach(card => {
+
+    card.addEventListener("click", event => {
+        // Allow the action buttons to work independently
+        if (event.target.closest("a")) return;
+
+        window.location.href = card.dataset.serviceUrl;
+    });
+
+    card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            window.location.href = card.dataset.serviceUrl;
+        }
+    });
+
+});
+
+const enquiryForm = document.getElementById("mskEnquiryForm");
+
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!enquiryForm.reportValidity()) return;
+
+    const name = document.getElementById("mskName").value.trim();
+    const phone = document.getElementById("mskPhone").value.trim();
+    const service = document.getElementById("mskService").value;
+    const location = document.getElementById("mskLocation").value.trim();
+    const message = document.getElementById("mskMessage").value.trim();
+
+    const whatsappMessage = [
+      "Hello MSK Invisible Grills!",
+      "",
+      "I would like to make an enquiry.",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Service: ${service}`,
+      `Location: ${location}`,
+      `Requirements: ${message || "Not specified"}`
+    ].join("\n");
+
+    const whatsappURL =
+      "https://wa.me/917995905335?text=" +
+      encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+}
+
+const currentYear = document.getElementById("currentYear");
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
+// Back to Top Button
+// const backToTop = document.getElementById("backToTop");
+
+// window.addEventListener("scroll", () => {
+//     if (window.scrollY > 350) {
+//         backToTop.classList.add("show");
+//     } else {
+//         backToTop.classList.remove("show");
+//     }
+// });
+
+// backToTop.addEventListener("click", () => {
+//     window.scrollTo({
+//         top: 0,
+//         behavior: "smooth"
+//     });
+// });
+
+// Footer Year
+document.getElementById("footerYear").textContent =
+    new Date().getFullYear();
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    window.addEventListener("scroll", () => {
+        backToTop.classList.toggle("show", window.scrollY > 350);
+    });
+
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+document.addEventListener("DOMContentLoaded", function () {
+
+    const backToTop = document.getElementById("backToTop");
+
+    if (!backToTop) return;
+
+    function toggleBackToTop() {
+        if (window.scrollY > 200) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+    }
+
+    window.addEventListener("scroll", toggleBackToTop, {
+        passive: true
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    toggleBackToTop();
+});
