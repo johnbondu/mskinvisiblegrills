@@ -248,3 +248,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 250) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+    });
+
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+const footerYear = document.getElementById("footerYear");
+
+if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+}
+document.querySelectorAll(".mobile-bottom-dock a").forEach(link => {
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const linkPage = link.getAttribute("href");
+
+    if (currentPage === linkPage) {
+        link.classList.add("active");
+    }
+});

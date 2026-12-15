@@ -214,7 +214,7 @@ h1, h2, h3 {
 
 /* WHATSAPP */
 
-.whatsapp-float {
+/* .whatsapp-float {
     position: fixed;
     right: 20px;
     bottom: 20px;
@@ -225,7 +225,7 @@ h1, h2, h3 {
     border-radius: 50px;
     font-weight: 700;
     box-shadow: 0 5px 20px rgba(0,0,0,.15);
-}
+} */
 
 /* MOBILE */
 
@@ -2257,7 +2257,7 @@ html {
 }
 
 /* PREMIUM FOOTER */
-.site-footer {
+/* .site-footer {
   padding: 65px 0 0;
   background: #142D4E;
   color: #fff;
@@ -2383,7 +2383,7 @@ html {
 }
 
 /* MOBILE FOOTER */
-@media (max-width: 575px) {
+/* @media (max-width: 575px) {
   .site-footer {
     padding-top: 45px;
   }
@@ -2423,7 +2423,7 @@ html {
   .footer-links a {
     transition: none;
   }
-}
+} */ */
 
 /* CUSTOMER REVIEWS */
 .reviews-section {
@@ -3420,171 +3420,687 @@ html {
     display: none;
   }
 }
-/* NORMAL FLOATING BUTTONS */
-/* Floating Call and Back-to-Top Buttons */
-.floating-actions {
-    position: fixed;
-    right: 16px;
-    bottom: 95px; /* moves both buttons slightly down */
-    z-index: 10001;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
 
+/* =========================================
+   MSK PREMIUM FOOTER
+========================================= */
 
-.float-btn {
-    width: 50px;
-    height: 50px;
-    border: none;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-    text-decoration: none;
-    cursor: pointer;
-
-    box-shadow: 0 5px 18px rgba(0,0,0,.20);
-    transition: .25s ease;
-}
-
-.call-float {
+.msk-premium-footer {
     background: #142D4E;
-    color: #fff;
+    color: #FAFAF7;
+    overflow: hidden;
+    position: relative;
 }
 
-.back-to-top {
-    background: #C49A52;
-    color: #142D4E;
+/* Main footer */
+.footer-main {
+    padding: 85px 0 45px;
+    position: relative;
+}
 
-    opacity: 0;
-    visibility: hidden;
+/* Subtle decorative glow */
+.footer-main::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: rgba(196, 154, 82, 0.07);
+    filter: blur(90px);
+    border-radius: 50%;
     pointer-events: none;
 }
 
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+/* Brand */
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 28px;
 }
 
-.float-btn:hover {
+.footer-brand img {
+    width: 155px;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.footer-brand-title {
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 17px;
+}
+
+.footer-description {
+    color: rgba(255,255,255,0.68);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 350px;
+    margin-bottom: 25px;
+}
+
+/* WhatsApp CTA */
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 19px;
+    background: #C49A52;
+    color: #142D4E;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-whatsapp:hover {
+    background: #fff;
+    color: #142D4E;
     transform: translateY(-3px);
 }
 
-
-/* INSTAGRAM STYLE BOTTOM DOCK */
-.mobile-bottom-dock {
-    position: fixed;
-    left: 50%;
-    bottom: 12px;
-    transform: translateX(-50%);
-
-    width: min(92%, 430px);
-    min-height: 66px;
-    padding: 8px 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 5px;
-
-    background: #142D4E;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 40px;
-
-    box-shadow: 0 8px 28px rgba(0,0,0,.25);
-    z-index: 10000;
+/* Footer headings */
+.footer-heading {
+    color: #C49A52;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
 }
 
-.mobile-bottom-dock a {
-    flex: 1;
-    min-width: 0;
-    height: 48px;
+.footer-subheading {
+    margin-top: 35px;
+    margin-bottom: 12px;
+}
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-    border-radius: 50%;
-    color: #FAFAF7;
-    font-size: 21px;
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.70);
+    font-size: 14px;
     text-decoration: none;
-
-    transition: .25s ease;
+    transition: all 0.25s ease;
 }
 
-.mobile-bottom-dock a:hover,
-.mobile-bottom-dock a:focus-visible {
-    background: #C49A52;
-    color: #142D4E;
-    outline: none;
+.footer-links a:hover {
+    color: #C49A52;
+    padding-left: 5px;
 }
 
-.mobile-bottom-dock a:last-child {
-    background: #25D366;
-    color: #fff;
-    flex: 0 0 48px;
+.footer-small-text {
+    color: rgba(255,255,255,0.70);
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-
-/* MOBILE */
-@media (max-width: 767px) {
-    body {
-        padding-bottom: 100px;
-    }
-
-    .floating-actions {
-        right: 15px;
-        bottom: 105px;
-        gap: 11px;
-    }
-
-    .float-btn {
-        width: 47px;
-        height: 47px;
-    }
-
-    .mobile-bottom-dock {
-        width: calc(100% - 30px);
-        bottom: 12px;
-        min-height: 64px;
-    }
+/* Contact details */
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
-
-/* DESKTOP */
-@media (min-width: 768px) {
-    .mobile-bottom-dock {
-        display: none;
-    }
-
-   .floating-actions {
-        right: 15px;
-        bottom: 95px;
-        gap: 10px;
-    }
-}
-.back-to-top {
-    display: flex !important;
+.footer-contact-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
     align-items: center;
     justify-content: center;
+    color: #C49A52;
+    border: 1px solid rgba(196,154,82,0.45);
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.footer-label {
+    display: block;
+    color: rgba(255,255,255,0.48);
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.footer-contact-item a,
+.footer-contact-text {
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact-item a:hover {
+    color: #C49A52;
+}
+
+/* Footer highlight */
+.footer-highlight {
+    margin-top: 55px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.13);
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-highlight span {
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.footer-highlight a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #C49A52;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-highlight a:hover {
+    color: #fff;
+    gap: 18px;
+}
+
+/* Bottom bar */
+.footer-bottom {
+    background: #0E213A;
+    padding: 21px 0;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    margin: 0;
+}
+
+.footer-bottom-tagline {
+    color: #C49A52 !important;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MOBILE FOOTER
+========================================= */
+
+@media (max-width: 767px) {
+
+    .footer-main {
+        padding: 55px 0 30px;
+    }
+
+    .footer-brand img {
+        width: 140px;
+    }
+
+    .footer-brand-title {
+        font-size: 24px;
+    }
+
+    .footer-description {
+        font-size: 13px;
+    }
+
+    .footer-heading {
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .footer-links li {
+        margin-bottom: 13px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .footer-subheading {
+        margin-top: 25px;
+    }
+
+    .footer-contact-item {
+        margin-bottom: 18px;
+    }
+
+    .footer-highlight {
+        margin-top: 30px;
+        padding: 22px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-highlight span {
+        font-size: 18px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 9px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+}
+
+/* =========================================
+   MSK INVISIBLE GRILLS
+   FLOATING ACTION BUTTONS
+========================================= */
+
+.floating-actions {
+    position: fixed;
+    right: 24px;
+    bottom: 30px;
+    z-index: 10005;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Common button styling */
+.float-btn {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 22px;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-float {
+    background: #25D366;
+    color: #FFFFFF;
+}
+
+.whatsapp-float:hover {
+    background: #128C7E;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+}
+
+/* CALL BUTTON */
+.call-float {
+    background: #142D4E;
+    color: #FFFFFF;
+}
+
+.call-float:hover {
     background: #C49A52;
     color: #142D4E;
+    transform: translateY(-4px);
+}
+
+/* BACK TO TOP BUTTON */
+.back-to-top {
+    background: #C49A52;
+    color: #142D4E;
+
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+
     transform: translateY(10px);
-    transition: all .3s ease;
 }
 
 .back-to-top.show {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+
     transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #142D4E;
+    color: #FFFFFF;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.float-btn:focus-visible {
+    outline: 3px solid #C49A52;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .floating-actions {
+        right: 14px;
+        bottom: 105px;
+        gap: 12px;
+    }
+
+    .float-btn {
+        width: 49px;
+        height: 49px;
+        font-size: 20px;
+    }
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+
+    .floating-actions {
+        right: 10px;
+        bottom: 100px;
+        gap: 10px;
+    }
+
+    .float-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+    .float-btn {
+        transition: none;
+    }
+}
+
+/* =========================================
+   MSK PREMIUM MOBILE BOTTOM NAVIGATION
+========================================= */
+
+.mobile-bottom-dock {
+    display: none;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 767px) {
+
+    .mobile-bottom-dock {
+        position: fixed;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+
+        width: calc(100% - 28px);
+        max-width: 430px;
+        height: 68px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        background: #142D4E;
+
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 40px;
+
+        padding: 7px 12px;
+
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+
+        z-index: 10000;
+    }
+
+    /* NAVIGATION LINKS */
+    .mobile-bottom-dock a {
+        width: 54px;
+        height: 54px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #FFFFFF;
+
+        font-size: 23px;
+        text-decoration: none;
+
+        border-radius: 50%;
+
+        transition: all 0.3s ease;
+    }
+
+    /* HOVER EFFECT */
+    .mobile-bottom-dock a:hover {
+        background: rgba(196,154,82,0.18);
+        color: #C49A52;
+        transform: translateY(-3px);
+    }
+
+    /* ACTIVE NAVIGATION */
+    .mobile-bottom-dock a.active {
+        background: #C49A52;
+        color: #142D4E;
+        box-shadow: 0 4px 12px rgba(196,154,82,0.25);
+    }
+
+    /* TAP FEEDBACK */
+    .mobile-bottom-dock a:active {
+        transform: scale(0.92);
+    }
+
+    /* ACCESSIBILITY */
+    .mobile-bottom-dock a:focus-visible {
+        outline: 2px solid #C49A52;
+        outline-offset: 3px;
+    }
+}
+
+/* VERY SMALL MOBILE SCREENS */
+@media (max-width: 360px) {
+
+    .mobile-bottom-dock {
+        height: 62px;
+        bottom: 10px;
+        padding: 5px 8px;
+    }
+
+    .mobile-bottom-dock a {
+        width: 48px;
+        height: 48px;
+        font-size: 21px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-bottom-dock a {
+        transition: none;
+    }
+}
+
+/* =========================================
+   MSK INVISIBLE GRILLS
+   FLOATING ACTION BUTTONS
+========================================= */
+
+.floating-actions {
+    position: fixed;
+    right: 24px;
+    bottom: 30px;
+    z-index: 10005;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Common button styling */
+.float-btn {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 22px;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-float {
+    background: #25D366;
+    color: #FFFFFF;
+}
+
+.whatsapp-float:hover {
+    background: #128C7E;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+}
+
+/* CALL BUTTON */
+.call-float {
+    background: #142D4E;
+    color: #FFFFFF;
+}
+
+.call-float:hover {
+    background: #C49A52;
+    color: #142D4E;
+    transform: translateY(-4px);
+}
+
+/* BACK TO TOP BUTTON */
+.back-to-top {
+    background: #C49A52;
+    color: #142D4E;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #142D4E;
+    color: #FFFFFF;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.float-btn:focus-visible {
+    outline: 3px solid #C49A52;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .floating-actions {
+        right: 14px;
+        bottom: 105px;
+        gap: 12px;
+    }
+
+    .float-btn {
+        width: 49px;
+        height: 49px;
+        font-size: 20px;
+    }
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+
+    .floating-actions {
+        right: 10px;
+        bottom: 100px;
+        gap: 10px;
+    }
+
+    .float-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+    .float-btn {
+        transition: none;
+    }
 }
