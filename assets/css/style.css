@@ -4104,3 +4104,1751 @@ html {
         transition: none;
     }
 }
+
+/* =====================================
+   MSK PREMIUM WEBSITE PRELOADER
+===================================== */
+
+.msk-preloader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #102D50;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.msk-preloader::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(201, 160, 82, 0.10);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.msk-preloader.hide-preloader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-content {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    animation: preloaderReveal 0.8s ease both;
+}
+
+/* Logo */
+.preloader-logo {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(201, 160, 82, 0.8);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 35px rgba(201, 160, 82, 0.12);
+    animation: logoPulse 2s ease-in-out infinite;
+}
+
+.preloader-logo span {
+    color: #C9A052;
+    font-family: "Manrope", sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Brand */
+.preloader-content h2 {
+    color: #FFFFFF;
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.preloader-content h2 span {
+    display: block;
+    color: #C9A052;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+.preloader-content p {
+    color: #D2DCE9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 25px 0 30px;
+}
+
+/* Loading line */
+.preloader-progress {
+    width: 190px;
+    height: 3px;
+    margin: 0 auto 17px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.preloader-progress span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: 10px;
+    background: #C9A052;
+    animation: preloaderLoading 1.5s ease-in-out infinite;
+}
+
+.preloader-content small {
+    color: #9EADC2;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes preloaderLoading {
+    0% {
+        transform: translateX(-110%);
+    }
+    100% {
+        transform: translateX(360%);
+    }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(201, 160, 82, 0.10);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 35px rgba(201, 160, 82, 0.25);
+    }
+}
+
+@keyframes preloaderReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .preloader-content h2 {
+        font-size: 22px;
+    }
+
+    .preloader-logo {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .preloader-content,
+    .preloader-logo,
+    .preloader-progress span {
+        animation: none;
+    }
+
+    .msk-preloader {
+        transition: none;
+    }
+}
+
+/* =====================================
+   WHY CHOOSE MSK - CLOTH HANGERS
+===================================== */
+
+.ch-why-section {
+    background: #FAFAF7;
+    padding: 110px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ch-why-heading {
+    max-width: 760px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.ch-section-label {
+    display: inline-block;
+    color: #C49A52;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
+}
+
+.ch-why-heading h2 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.ch-why-heading h2 span {
+    display: block;
+    color: #C49A52;
+}
+
+.ch-why-heading p {
+    color: #64748B;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* =====================================
+   WHY CHOOSE MSK - HORIZONTAL SCROLL
+===================================== */
+
+.ch-why-grid {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 2px 25px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #C49A52 #E8E9E8;
+}
+
+.ch-why-grid::-webkit-scrollbar {
+    height: 5px;
+}
+
+.ch-why-grid::-webkit-scrollbar-track {
+    background: #E8E9E8;
+}
+
+.ch-why-grid::-webkit-scrollbar-thumb {
+    background: #C49A52;
+    border-radius: 10px;
+}
+
+.ch-why-card {
+    flex: 0 0 290px;
+    min-width: 290px;
+    min-height: 290px;
+    scroll-snap-align: start;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .ch-why-card {
+        flex-basis: 280px;
+        min-width: 280px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .ch-why-section {
+        padding: 75px 0;
+    }
+
+    .ch-why-grid {
+        gap: 15px;
+        margin-right: -12px;
+        padding-right: 20px;
+    }
+
+    .ch-why-card {
+        flex-basis: 82%;
+        min-width: 82%;
+        min-height: 260px;
+        padding: 28px 24px;
+    }
+
+    .ch-why-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+}
+
+
+.ch-why-card:hover {
+    transform: translateY(-8px);
+    border-color: #C49A52;
+    box-shadow: 0 18px 45px rgba(20, 45, 78, 0.09);
+}
+
+.ch-why-number {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    color: #D7DCE2;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ch-why-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1E9;
+    color: #142D4E;
+    font-size: 25px;
+    margin-bottom: 28px;
+}
+
+.ch-why-card h3 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.ch-why-card p {
+    color: #64748B;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ch-why-bottom {
+    margin-top: 55px;
+    padding: 27px 32px;
+    background: #142D4E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.ch-why-bottom p {
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.ch-why-bottom a {
+    color: #142D4E;
+    background: #C49A52;
+    padding: 15px 22px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.3s ease;
+}
+
+.ch-why-bottom a:hover {
+    background: #FFFFFF;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .ch-why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .ch-why-section {
+        padding: 75px 0;
+    }
+
+    .ch-why-heading {
+        margin-bottom: 40px;
+        text-align: left;
+    }
+
+    .ch-why-heading h2 {
+        font-size: 32px;
+    }
+
+    .ch-why-heading p {
+        font-size: 14px;
+    }
+
+    .ch-why-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .ch-why-card {
+        min-height: auto;
+        padding: 28px 24px;
+    }
+
+    .ch-why-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .ch-why-bottom a {
+        white-space: normal;
+    }
+}
+
+/* ==========================================
+   MSK LUXURY CLOTH HANGER COLLECTION
+========================================== */
+
+.msk-hanger-showcase {
+    position: relative;
+    padding: 110px 0;
+    background: #FAFAF7;
+    overflow: hidden;
+}
+
+.msk-hanger-heading {
+    max-width: 760px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.msk-hanger-eyebrow {
+    display: inline-block;
+    color: #A77C36;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.msk-hanger-heading h2 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 4.5vw, 53px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.msk-hanger-heading h2 span {
+    display: block;
+    color: #A77C36;
+}
+
+.msk-hanger-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #747C84;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* PRODUCT GRID */
+
+.msk-hanger-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+.msk-hanger-product {
+    background: #fff;
+    border: 1px solid #EAE6DD;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.msk-hanger-product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 24px 55px rgba(20,45,78,0.10);
+}
+
+/* IMAGE */
+
+.msk-hanger-image {
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #EAE8E1;
+}
+
+.msk-hanger-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.msk-hanger-product:hover .msk-hanger-image img {
+    transform: scale(1.045);
+}
+
+.msk-hanger-image-tag {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    padding: 9px 14px;
+    background: rgba(16,31,50,.88);
+    color: #E5C58A;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(196,154,82,.45);
+}
+
+.msk-hanger-image-number {
+    position: absolute;
+    bottom: 8px;
+    right: 22px;
+    color: rgba(255,255,255,.85);
+    font-family: 'Manrope', sans-serif;
+    font-size: 65px;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 3px 15px rgba(0,0,0,.25);
+}
+
+/* CONTENT */
+
+.msk-hanger-product-content {
+    padding: 32px;
+}
+
+.msk-hanger-product-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.msk-hanger-category {
+    flex-shrink: 0;
+    color: #A77C36;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.msk-hanger-line {
+    height: 1px;
+    flex: 1;
+    background: #E9E2D5;
+}
+
+.msk-hanger-product-content h3 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.msk-hanger-description {
+    color: #747C84;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+/* FEATURES */
+
+.msk-hanger-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 10px;
+    margin-bottom: 30px;
+}
+
+.msk-hanger-features span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475363;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.msk-hanger-features i {
+    color: #B28A4C;
+    font-size: 15px;
+}
+
+/* SIZE SELECTOR */
+
+.msk-hanger-size-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #ECEAE5;
+    padding-top: 22px;
+    margin-bottom: 15px;
+}
+
+.msk-hanger-size-heading span {
+    color: #142D4E;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.msk-hanger-size-heading small {
+    color: #93989D;
+    font-size: 10px;
+}
+
+.msk-hanger-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 26px;
+}
+
+.msk-hanger-sizes a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 57px;
+    padding: 12px 13px;
+    border: 1px solid #DCD9D1;
+    border-radius: 4px;
+    color: #142D4E;
+    background: #FAFAF7;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.msk-hanger-sizes a:hover {
+    background: #142D4E;
+    border-color: #142D4E;
+    color: #fff;
+}
+
+/* ENQUIRY BUTTON */
+
+.msk-hanger-enquire {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    background: #142D4E;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    transition: all .3s ease;
+}
+
+.msk-hanger-enquire i {
+    color: #D5B276;
+    font-size: 18px;
+}
+
+.msk-hanger-enquire:hover {
+    background: #A77C36;
+    color: #fff;
+}
+
+.msk-hanger-enquire:hover i {
+    color: #fff;
+}
+
+/* BOTTOM CTA */
+
+.msk-hanger-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-top: 55px;
+    padding: 34px 40px;
+    background: #142D4E;
+    border-radius: 12px;
+}
+
+.msk-hanger-bottom span {
+    color: #D5B276;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.msk-hanger-bottom h3 {
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 9px 0;
+}
+
+.msk-hanger-bottom p {
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.msk-hanger-bottom > a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 23px;
+    background: #C49A52;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all .3s ease;
+}
+
+.msk-hanger-bottom > a:hover {
+    background: #fff;
+    color: #142D4E;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .msk-hanger-showcase {
+        padding: 85px 0;
+    }
+
+    .msk-hanger-products {
+        gap: 20px;
+    }
+
+    .msk-hanger-image {
+        height: 270px;
+    }
+
+    .msk-hanger-product-content {
+        padding: 24px;
+    }
+
+    .msk-hanger-product-content h3 {
+        font-size: 25px;
+    }
+
+    .msk-hanger-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .msk-hanger-showcase {
+        padding: 70px 0;
+    }
+
+    .msk-hanger-heading {
+        text-align: left;
+        margin-bottom: 38px;
+    }
+
+    .msk-hanger-heading h2 {
+        font-size: 34px;
+    }
+
+    .msk-hanger-heading p {
+        font-size: 13px;
+    }
+
+    .msk-hanger-products {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .msk-hanger-image {
+        height: 270px;
+    }
+
+    .msk-hanger-product-content {
+        padding: 25px 21px;
+    }
+
+    .msk-hanger-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 27px 23px;
+        margin-top: 35px;
+    }
+
+    .msk-hanger-bottom h3 {
+        font-size: 21px;
+    }
+
+    .msk-hanger-bottom > a {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .msk-hanger-features {
+        grid-template-columns: 1fr;
+    }
+
+    .msk-hanger-sizes {
+        gap: 7px;
+    }
+
+    .msk-hanger-sizes a {
+        min-width: 52px;
+        padding: 11px 10px;
+    }
+}
+
+/* =========================================
+   MSK CLOTH HANGER INSTALLATION PROCESS
+========================================= */
+
+.msk-hanger-process {
+    padding: 105px 0;
+    background: #142D4E;
+    overflow: hidden;
+}
+
+.msk-process-heading {
+    max-width: 720px;
+    margin-bottom: 65px;
+}
+
+.msk-process-heading > span {
+    color: #D5B276;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.msk-process-heading h2 {
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 17px 0;
+}
+
+.msk-process-heading p {
+    color: rgba(255,255,255,.68);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* PROCESS TRACK */
+
+.msk-process-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    position: relative;
+}
+
+.msk-process-track::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 7%;
+    right: 7%;
+    height: 1px;
+    background: rgba(197,154,82,.55);
+}
+
+.msk-process-step {
+    position: relative;
+    z-index: 1;
+}
+
+.msk-process-icon {
+    width: 69px;
+    height: 69px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #203C5D;
+    border: 1px solid #C49A52;
+    color: #D5B276;
+    margin-bottom: 27px;
+}
+
+.msk-process-icon i {
+    font-size: 25px;
+}
+
+.msk-process-icon span {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #C49A52;
+    color: #142D4E;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.msk-process-step h3 {
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.msk-process-step p {
+    color: rgba(255,255,255,.62);
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* BOTTOM CTA */
+
+.msk-process-cta {
+    margin-top: 75px;
+    padding: 30px 35px;
+    background: #FAFAF7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.msk-process-cta span {
+    color: #A77C36;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.msk-process-cta h3 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 9px 0 0;
+}
+
+.msk-process-cta a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    background: #142D4E;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.msk-process-cta a:hover {
+    background: #C49A52;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .msk-process-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 40px;
+    }
+
+    .msk-process-track::before {
+        display: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .msk-hanger-process {
+        padding: 75px 0;
+    }
+
+    .msk-process-heading {
+        margin-bottom: 45px;
+    }
+
+    .msk-process-track {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .msk-process-step {
+        display: grid;
+        grid-template-columns: 65px 1fr;
+        column-gap: 20px;
+        align-items: start;
+    }
+
+    .msk-process-icon {
+        grid-row: span 2;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 0;
+    }
+
+    .msk-process-icon i {
+        font-size: 21px;
+    }
+
+    .msk-process-step h3 {
+        margin: 3px 0 7px;
+    }
+
+    .msk-process-step p {
+        font-size: 12px;
+    }
+
+    .msk-process-cta {
+        margin-top: 50px;
+        padding: 25px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .msk-process-cta a {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   MSK CLOTH HANGER FAQ
+========================================= */
+
+.msk-hanger-faq {
+    padding: 105px 0;
+    background: #FAFAF7;
+}
+
+.msk-faq-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 75px;
+    align-items: start;
+}
+
+.msk-hanger-faq-intro {
+    position: sticky;
+    top: 110px;
+}
+
+.msk-hanger-faq-intro > span {
+    color: #A77C36;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.msk-hanger-faq-intro h2 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.msk-hanger-faq-intro > p {
+    color: #747C84;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* CONTACT BOX */
+
+.msk-faq-contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    margin-top: 40px;
+    padding: 23px;
+    background: #F1F3F5;
+    border-left: 3px solid #C49A52;
+}
+
+.msk-faq-contact > i {
+    color: #A77C36;
+    font-size: 25px;
+}
+
+.msk-faq-contact strong {
+    display: block;
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+}
+
+.msk-faq-contact p {
+    color: #747C84;
+    font-size: 12px;
+    margin: 6px 0 12px;
+}
+
+.msk-faq-contact a {
+    color: #A77C36;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* ACCORDION */
+
+.msk-hanger-faq-list .accordion-item {
+    border: 0;
+    border-bottom: 1px solid #E4E1D9;
+    background: transparent;
+}
+
+.msk-hanger-faq-list .accordion-button {
+    padding: 23px 5px;
+    background: transparent;
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: none;
+    gap: 15px;
+}
+
+.msk-hanger-faq-list .accordion-button:not(.collapsed) {
+    color: #A77C36;
+}
+
+.msk-hanger-faq-list .accordion-button::after {
+    width: 17px;
+    height: 17px;
+    background-size: 17px;
+}
+
+.msk-hanger-faq-list .accordion-body {
+    padding: 0 35px 22px 5px;
+    color: #747C84;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+    .msk-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .msk-hanger-faq-intro {
+        position: static;
+    }
+}
+
+@media (max-width: 767px) {
+    .msk-hanger-faq {
+        padding: 75px 0;
+    }
+
+    .msk-hanger-faq-intro h2 {
+        font-size: 33px;
+    }
+
+    .msk-faq-contact {
+        margin-top: 25px;
+    }
+
+    .msk-hanger-faq-list .accordion-button {
+        font-size: 13px;
+        padding: 20px 2px;
+    }
+
+    .msk-hanger-faq-list .accordion-body {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   MSK CLOTH HANGER CONTACT SECTION
+========================================= */
+
+.msk-hanger-contact {
+    padding: 105px 0;
+    background: #142D4E;
+    position: relative;
+    overflow: hidden;
+}
+
+.msk-contact-layout {
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    gap: 75px;
+    align-items: center;
+}
+
+/* LEFT CONTENT */
+
+.msk-contact-eyebrow {
+    color: #D5B276;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.msk-contact-content h2 {
+    max-width: 540px;
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(36px, 4.5vw, 53px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.msk-contact-content > p {
+    max-width: 480px;
+    color: rgba(255,255,255,.68);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.msk-contact-benefits {
+    display: grid;
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.msk-contact-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+.msk-contact-benefits i {
+    color: #D5B276;
+    font-size: 17px;
+}
+
+.msk-contact-direct {
+    display: grid;
+    gap: 14px;
+    margin-top: 45px;
+}
+
+.msk-contact-direct > span {
+    color: #D5B276;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.msk-contact-direct a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.msk-contact-direct a i {
+    color: #D5B276;
+    font-size: 19px;
+}
+
+/* FORM CARD */
+
+.msk-contact-form-card {
+    padding: 38px;
+    background: #FAFAF7;
+    box-shadow: 0 25px 60px rgba(0,0,0,.16);
+}
+
+.msk-form-heading > span {
+    color: #A77C36;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.msk-form-heading h3 {
+    color: #142D4E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 12px 0 8px;
+}
+
+.msk-form-heading p {
+    color: #747C84;
+    font-size: 12px;
+    margin-bottom: 27px;
+}
+
+/* INPUTS */
+
+.msk-form-field {
+    margin-bottom: 17px;
+}
+
+.msk-form-field label {
+    display: block;
+    color: #252B33;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.msk-form-field input,
+.msk-form-field select,
+.msk-form-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E3E1;
+    border-radius: 0;
+    outline: none;
+    color: #252B33;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    transition: border-color .25s ease;
+}
+
+.msk-form-field input:focus,
+.msk-form-field select:focus,
+.msk-form-field textarea:focus {
+    border-color: #C49A52;
+}
+
+.msk-form-field textarea {
+    resize: vertical;
+}
+
+/* SUBMIT */
+
+.msk-form-submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 16px;
+    background: #142D4E;
+    border: none;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.msk-form-submit:hover {
+    background: #C49A52;
+}
+
+.msk-form-submit i {
+    font-size: 18px;
+}
+
+.msk-form-disclaimer {
+    color: #858B91;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 15px 0 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .msk-contact-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .msk-contact-content h2 {
+        max-width: 650px;
+    }
+}
+
+@media (max-width: 767px) {
+    .msk-hanger-contact {
+        padding: 75px 0;
+    }
+
+    .msk-contact-content h2 {
+        font-size: 36px;
+    }
+
+    .msk-contact-form-card {
+        padding: 25px 19px;
+    }
+
+    .msk-form-heading h3 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   MSK PREMIUM FOOTER
+========================================= */
+
+.msk-main-footer {
+    padding: 75px 0 0;
+    background: #101F33;
+    color: #FFFFFF;
+}
+
+.msk-footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+/* BRAND */
+
+.msk-footer-logo {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.msk-footer-logo img {
+    display: block;
+    width: 175px;
+    max-height: 75px;
+    object-fit: contain;
+}
+
+.msk-footer-brand > p {
+    max-width: 310px;
+    color: rgba(255,255,255,.62);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.msk-footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.msk-footer-social a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.2);
+    color: #D5B276;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.msk-footer-social a:hover {
+    background: #C49A52;
+    border-color: #C49A52;
+    color: #101F33;
+}
+
+/* COLUMNS */
+
+.msk-footer-column h3 {
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.msk-footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 15px;
+}
+
+.msk-footer-column li,
+.msk-footer-column li a {
+    color: rgba(255,255,255,.62);
+    font-size: 12px;
+    text-decoration: none;
+    line-height: 1.7;
+    transition: .3s ease;
+}
+
+.msk-footer-column li a:hover {
+    color: #D5B276;
+}
+
+.msk-footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.msk-footer-contact li i {
+    color: #D5B276;
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+/* BOTTOM BAR */
+
+.msk-footer-bottom {
+    min-height: 75px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.msk-footer-bottom p {
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    margin: 0;
+}
+
+.msk-footer-bottom > div {
+    display: flex;
+    gap: 25px;
+}
+
+.msk-footer-bottom a {
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.msk-footer-bottom a:hover {
+    color: #D5B276;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .msk-footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+@media (max-width: 575px) {
+    .msk-main-footer {
+        padding-top: 55px;
+    }
+
+    .msk-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .msk-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .msk-footer-bottom {
+        padding: 22px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   MSK CLOTH HANGER PAGE ANIMATIONS
+========================================= */
+
+/* Initial reveal state */
+.hanger-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Visible state */
+.hanger-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Direction variations */
+.hanger-reveal-left {
+    transform: translateX(-40px);
+}
+
+.hanger-reveal-right {
+    transform: translateX(40px);
+}
+
+.hanger-reveal-scale {
+    transform: scale(.94);
+}
+
+.hanger-reveal-left.is-visible,
+.hanger-reveal-right.is-visible {
+    transform: translateX(0);
+}
+
+.hanger-reveal-scale.is-visible {
+    transform: scale(1);
+}
+
+/* Staggered card animations */
+.hanger-stagger > * {
+    transition-delay: var(--hanger-delay, 0ms);
+}
+
+/* Product card hover */
+.msk-hanger-card,
+.msk-length-card {
+    transition:
+        transform .4s cubic-bezier(.2,.7,.2,1),
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.msk-hanger-card:hover,
+.msk-length-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(20,45,78,.12);
+}
+
+/* Image zoom */
+.msk-hanger-card img,
+.msk-hanger-image img {
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.msk-hanger-card:hover img,
+.msk-hanger-image:hover img {
+    transform: scale(1.055);
+}
+
+/* Button interaction */
+.msk-hanger-contact a,
+.msk-process-cta a,
+.msk-length-bottom a,
+.msk-form-submit {
+    transition:
+        transform .3s ease,
+        background-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.msk-hanger-contact a:hover,
+.msk-process-cta a:hover,
+.msk-length-bottom a:hover,
+.msk-form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+/* FAQ animation */
+.msk-hanger-faq-list .accordion-item {
+    transition: border-color .3s ease;
+}
+
+.msk-hanger-faq-list .accordion-item:hover {
+    border-color: #C49A52;
+}
+
+/* Section heading accent */
+.msk-hanger-showcase h2,
+.msk-length-heading h2,
+.msk-process-heading h2,
+.msk-hanger-faq-intro h2 {
+    text-wrap: balance;
+}
+
+/* Floating WhatsApp button */
+.msk-floating-whatsapp {
+    animation: hangerWhatsAppPulse 2.5s infinite;
+}
+
+@keyframes hangerWhatsAppPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,.25);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(37,211,102,0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hanger-reveal,
+    .hanger-reveal.is-visible,
+    .msk-hanger-card,
+    .msk-length-card,
+    .msk-hanger-card img,
+    .msk-hanger-image img,
+    .msk-form-submit,
+    .msk-process-cta a,
+    .msk-length-bottom a,
+    .msk-floating-whatsapp {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .hanger-reveal {
+        opacity: 1;
+    }
+}

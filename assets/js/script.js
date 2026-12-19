@@ -1,9 +1,56 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+    // =====================================
+    // MSK PRELOADER
+    // =====================================
+
+
+    // =====================================
+    // MSK PRELOADER - MINIMUM 2 SECONDS
+    // =====================================
+
+    const mskPreloader = document.getElementById("mskPreloader");
+
+    if (mskPreloader) {
+
+        const minimumDisplayTime = 2000;
+        const preloaderStartTime = Date.now();
+
+        function hideMSKPreloader() {
+
+            const elapsedTime = Date.now() - preloaderStartTime;
+            const remainingTime = Math.max(
+                0,
+                minimumDisplayTime - elapsedTime
+            );
+
+            setTimeout(() => {
+
+                mskPreloader.classList.add("hide-preloader");
+
+                setTimeout(() => {
+                    mskPreloader.remove();
+                }, 750);
+
+            }, remainingTime);
+        }
+
+        if (document.readyState === "complete") {
+            hideMSKPreloader();
+        } else {
+            window.addEventListener("load", hideMSKPreloader, {
+                once: true
+            });
+        }
+    }
+
+
     // =====================================
     // 1. AUTOMATIC FOOTER YEAR
     // =====================================
+
 
     const year = new Date().getFullYear();
 
@@ -247,6 +294,78 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+// =========================================
+// MSK CLOTH HANGER SCROLL ANIMATIONS
+// =========================================
+
+const hangerPageSections = [
+    ".msk-hanger-showcase",
+    ".msk-hanger-compare",
+    ".msk-length-section",
+    ".msk-hanger-process",
+    ".msk-hanger-faq",
+    ".msk-hanger-contact",
+    ".msk-main-footer"
+];
+
+const hangerAnimatedElements = document.querySelectorAll(
+    hangerPageSections.join(", ") +
+    " h2, " +
+    " .msk-hanger-card, " +
+    " .msk-length-card, " +
+    " .msk-process-step, " +
+    " .msk-hanger-faq-list .accordion-item, " +
+    " .msk-contact-form-card, " +
+    " .msk-footer-column, " +
+    " .msk-footer-brand"
+);
+
+const hangerReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (hangerReducedMotion || !("IntersectionObserver" in window)) {
+    hangerAnimatedElements.forEach(element => {
+        element.classList.add("is-visible");
+    });
+} else {
+    hangerAnimatedElements.forEach((element, index) => {
+        element.classList.add("hanger-reveal");
+
+        const parent = element.parentElement;
+
+        if (parent) {
+            const siblings = Array.from(parent.children);
+            const siblingIndex = siblings.indexOf(element);
+
+            element.style.setProperty(
+                "--hanger-delay",
+                `${Math.min(siblingIndex, 5) * 100}ms`
+            );
+        }
+    });
+
+    const hangerObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -45px 0px"
+        }
+    );
+
+    hangerAnimatedElements.forEach(element => {
+        hangerObserver.observe(element);
+    });
+}
+
+
 });
 const backToTop = document.getElementById("backToTop");
 
@@ -279,3 +398,41 @@ document.querySelectorAll(".mobile-bottom-dock a").forEach(link => {
         link.classList.add("active");
     }
 });
+
+// CLOTH HANGER WHATSAPP ENQUIRY FORM
+
+const hangerForm = document.getElementById("mskHangerEnquiryForm");
+
+if (hangerForm) {
+    hangerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!hangerForm.reportValidity()) return;
+
+        const name = document.getElementById("hangerCustomerName").value.trim();
+        const phone = document.getElementById("hangerCustomerPhone").value.trim();
+        const type = document.getElementById("hangerCustomerType").value;
+        const size = document.getElementById("hangerCustomerSize").value;
+        const location = document.getElementById("hangerCustomerLocation").value.trim();
+        const message = document.getElementById("hangerCustomerMessage").value.trim();
+
+        const whatsappMessage = [
+            "Hello MSK Invisible Grills!",
+            "",
+            "I would like to enquire about balcony cloth hanger installation.",
+            "",
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            `Hanger Type: ${type}`,
+            `Preferred Length: ${size}`,
+            `Location: ${location}`,
+            `Additional Requirements: ${message || "Not specified"}`
+        ].join("\n");
+
+        const whatsappURL =
+            "https://wa.me/917995905335?text=" +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+}
